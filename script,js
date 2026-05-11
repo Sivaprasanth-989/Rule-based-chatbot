@@ -1,0 +1,93 @@
+let chatbotMsgList = [{
+        userMsg: "Hi",
+        reply: "Hey!"
+    },
+    {
+        userMsg: "Hey",
+        reply: "Hello!"
+    },
+    {
+        userMsg: "Good Morning",
+        reply: "Very Good Morning!"
+    },
+    {
+        userMsg: "Good Evening",
+        reply: "Good Evening!"
+    },
+    {
+        userMsg: "How are you?",
+        reply: "I am fine. How about you?"
+    },
+    {
+        userMsg: "Thank You",
+        reply: "You're Welcome!"
+    }
+];
+
+let chatContainer = document.getElementById("chatContainer");
+
+
+// when button is clicked
+let sendMsgBtn = document.getElementById("sendMsgBtn");
+sendMsgBtn.onclick = function() {
+
+    let userInputEl = document.getElementById("userInput");
+    let userInput = userInputEl.value;
+
+    // USER MESSAGE CONTAINER
+    let msgToChatbotContainer = document.createElement("div");
+    msgToChatbotContainer.classList.add("msg-to-chatbot-container");
+
+    // USER MESSAGE
+    let msgToChatbot = document.createElement("span");
+    msgToChatbot.classList.add("msg-to-chatbot");
+    msgToChatbot.textContent = userInput;
+
+    // APPEND USER MESSAGE
+    msgToChatbotContainer.appendChild(msgToChatbot);
+    chatContainer.appendChild(msgToChatbotContainer);
+
+    // FIND MATCHING REPLY
+    let result = chatbotMsgList.find(function(eachItem) {
+        return eachItem.userMsg === userInput;
+    });
+
+    // BOT REPLY
+    let botReply;
+
+    if (result !== undefined) {
+        botReply = result.reply;
+    } else {
+        botReply = "Sorry, I don't understand.";
+    }
+
+    // BOT CONTAINER
+    let msgFromChatbotContainer = document.createElement("div");
+    msgFromChatbotContainer.classList.add("msg-from-chatbot-container");
+
+    // BOT MESSAGE
+    let msgFromChatbot = document.createElement("span");
+    msgFromChatbot.classList.add("msg-from-chatbot");
+    msgFromChatbot.textContent = botReply;
+
+    // APPEND BOT MESSAGE
+    msgFromChatbotContainer.appendChild(msgFromChatbot);
+    chatContainer.appendChild(msgFromChatbotContainer);
+
+    // CLEAR INPUT
+    userInputEl.value = "";
+    //  let userInput = document.getElementById("userInput").value;
+    //  let result = chatbotMsgList.find(function(eachItem){
+    //      if (eachItem === userInput){
+    //          return true;
+    //      }
+    //  });
+    //  let chatToBot = document.createElement("div");
+    //  chatToBot.classList.add("msg-to-chatbot-container");
+
+    //  chatContainer.textContent = result;
+
+};
+
+//  chatContainer.textContent = userInput;
+//  userInput = "";
